@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Olivares - Contador</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Segoe UI', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1a1a2e 0%, #0f0f1e 100%);
+    padding: 20px;
+  }
+
+  .tarjeta {
+    background: linear-gradient(145deg, #1e1e2f 0%, #16161f 100%);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,175,55,0.2);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+  }
+
+  .tarjeta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,175,55,0.4);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+    height: 150px;
+    position: relative;
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .header::after {
+    content: 'CONTADOR PÚBLICO';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(212,175,55,0.5);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    border: 5px solid #1e1e2f;
+    position: absolute;
+    bottom: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1a1a2e;
+    font-size: 52px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+  }
+
+  .info {
+    padding: 80px 30px 25px;
+    text-align: center;
+  }
+
+  .nombre {
+    font-size: 28px;
+    color: #f5f5f5;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .profesion {
+    font-size: 13px;
+    color: #d4af37;
+    font-weight: 500;
+    margin-bottom: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .separador {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto 18px;
+  }
+
+  .descripcion {
+    font-size: 14px;
+    color: #b0b0c0;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+  }
+
+  .contacto {
+    border-top: 1px solid rgba(212,175,55,0.15);
+    padding-top: 20px;
+    text-align: left;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    color: #d0d0e0;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .item:hover {
+    color: #d4af37;
+    transform: translateX(4px);
+  }
+
+  .icono {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1a1a2e;
+    margin-right: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(212,175,55,0.2);
+  }
+
+  .redes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 22px 0;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .red {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .red:hover {
+    background: #d4af37;
+    color: #1a1a2e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212,175,55,0.4);
+  }
+</style>
+</head>
+<body>
+  <div class="tarjeta">
+    <div class="header">
+      <div class="avatar">D</div>
+    </div>
+
+    <div class="info">
+      <h1 class="nombre">Daniel Olivares</h1>
+      <p class="profesion">Contador</p>
+      <div class="separador"></div>
+      <p class="descripcion">
+        "Contador profesional especializado en finanzas y asesoría fiscal."
+      </p>
+
+      <div class="contacto">
+        <a href="mailto:danieljvolivares@gmail.com" class="item">
+          <span class="icono">@</span>
+          <span>danieljvolivares@gmail.com</span>
+        </a>
+        <a href="tel:+4246791577" class="item">
+          <span class="icono">☎</span>
+          <span>+424-6791577</span>
+        </a>
+        <div class="item">
+          <span class="icono">⚲</span>
+          <span>Punto Fijo, Estado Falcón</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="redes">
+      <a href="https://wa.me/584246791577" target="_blank" class="red" title="WhatsApp">W</a>
+    </div>
+  </div>
+</body>
+</html>
